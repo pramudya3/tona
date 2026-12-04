@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tona</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E@media(prefers-color-scheme:dark)%7Bpath,line%7Bstroke:%2360a5fa%7D%7D%3C/style%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cline x1='12' x2='12' y1='19' y2='22'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAYElEQVR4nO2UUQoAIAhDvUwn6/gdov4lMsMm1Ab+bk+YilDUgUptfTap4TAIAhCAAP8BaONdgDAgAqzMrfCwTnjNwgvp2ejaRVjnBvkHVgFhz0gDwQIJkA6QXsJ0AOpJDW8PvRyejhu+AAAAAElFTkSuQmCC" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #f8f9fa;
+      --bg-dark: #0c0d10;
+      --surface-light: #ffffff;
+      --surface-dark: #14151a;
+      --surface-2-light: #f1f3f5;
+      --surface-2-dark: #1c1e26;
+      --border-light: #dee2e6;
+      --border-dark: #2a2d37;
+      --border-strong-light: #adb5bd;
+      --border-strong-dark: #3f4454;
+
+      --text-light: #111318;
+      --text-dark: #f4f5f7;
+      --muted-light: #5c6370;
+      --muted-dark: #9ca3af;
+
+      --accent-light: #1d4ed8;
+      --accent-dark: #3b82f6;
+      --accent-hover-light: #1e40af;
+      --accent-hover-dark: #2563eb;
+      --accent-text: #ffffff;
+
+      --ok-light: #15803d;
+      --ok-dark: #4ade80;
+      --warn-light: #b45309;
+      --warn-dark: #fbbf24;
+      --err-light: #b91c1c;
+      --err-dark: #f87171;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-hover: var(--accent-hover-light);
+      --ok: var(--ok-light);
+      --warn: var(--warn-light);
+      --err: var(--err-light);
+
+      --radius: 10px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --chevron-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c6370' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      --chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      --chevron: var(--chevron-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-2: var(--surface-2-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-hover: var(--accent-hover-dark);
+        --ok: var(--ok-dark);
+        --warn: var(--warn-dark);
+        --err: var(--err-dark);
+        --chevron: var(--chevron-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --err: light-dark(var(--err-light), var(--err-dark));
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-2: var(--surface-2-dark);
+      --border: var(--border-dark);
+      --border-strong: var(--border-strong-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+      --accent-hover: var(--accent-hover-dark);
+      --ok: var(--ok-dark);
+      --warn: var(--warn-dark);
+      --err: var(--err-dark);
+      --chevron: var(--chevron-dark);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-hover: var(--accent-hover-light);
+      --ok: var(--ok-light);
+      --warn: var(--warn-light);
+      --err: var(--err-light);
+      --chevron: var(--chevron-light);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a[href],
+    button,
+    select,
+    summary,
+    label[for],
+    [role="tab"] {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled {
+      cursor: not-allowed;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 20px 28px 36px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-block-end: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-block-start: 2px;
+    }
+
+    /* Main Menu Tabs */
+    .main-nav {
+      display: flex;
+      gap: 4px;
+      border-block-end: 1px solid var(--border);
+      margin-block-end: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-block-end: 2px solid transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      min-height: 38px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      color: var(--text);
+      font-weight: 600;
+      border-block-end-color: var(--accent);
+    }
+
+    .nav-count {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Studio 2-column single-screen layout */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.18fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .studio-grid > .card {
+      margin-block-start: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card + .card {
+      margin-block-start: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-block-end: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-block-end: 12px;
+    }
+    .field:last-child {
+      margin-block-end: 0;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-block-end: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text);
+      margin-block-end: 5px;
+      font-weight: 500;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-block-start: 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      min-height: 38px;
+      transition: border-color 0.15s ease;
+    }
+
+    select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--bg);
+      background-image: var(--chevron);
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 14px 14px;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 38px 8px 12px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      min-height: 38px;
+      line-height: 1.4;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    textarea {
+      min-height: 150px;
+      height: clamp(145px, 23vh, 220px);
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    textarea.rtl-font {
+      font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Tahoma", sans-serif;
+      font-size: 0.98rem;
+    }
+
+    .flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-2);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      padding: 8px 16px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      min-height: 30px;
+    }
+
+    .btn-icon {
+      padding: 0;
+      width: 38px;
+      min-height: 38px;
+      flex-shrink: 0;
+    }
+
+    /* Segmented control for speaker mode */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-block-end: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .segmented { grid-template-columns: 1fr; }
+    }
+
+    .segment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-block-start: 10px;
+    }
+
+    .segment-item {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+
+    .seg-btn {
+      text-align: center;
+      padding: 6px 10px;
+      min-height: 34px;
+      font-size: 0.79rem;
+      font-weight: 500;
+      font-family: inherit;
+      border-radius: 6px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+
+    .seg-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      border-color: var(--border);
+    }
+
+    /* Chips / Presets */
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-block-end: 12px;
+    }
+
+    .chip-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-inline-end: 2px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 9px;
+      min-height: 28px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .chip.mono {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    /* API notice banner */
+    .notice-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-block-end: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+    }
+
+    /* Meters */
+    .meter-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-block-end: 10px;
+      background: var(--bg);
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      margin-block-end: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .bar {
+      height: 5px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Status messages */
+    .status-msg {
+      font-size: 0.78rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-block-start: 12px;
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      word-break: break-word;
+    }
+
+    .status-msg.visible { display: flex; }
+    .status-msg svg { flex-shrink: 0; margin-block-start: 2px; }
+    .status-msg-text { white-space: pre-wrap; flex: 1; }
+
+    .status-ok { border-color: var(--ok); color: var(--ok); }
+    .status-warn { border-color: var(--warn); color: var(--warn); }
+    .status-err { border-color: var(--err); color: var(--err); }
+
+    /* Player & History */
+    .player-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-block-start: 14px;
+      font-size: 0.8rem;
+    }
+
+    audio {
+      width: 100%;
+      margin: 8px 0;
+      height: 34px;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .history-grid { grid-template-columns: 1fr; }
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.78rem;
+    }
+
+    .empty-state {
+      padding: 18px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .empty-state p { margin: 0; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.75rem; }
+    .mono { font-family: var(--font-mono); }
+    .hidden { display: none !important; }
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .theme-select {
+      width: auto;
+      min-height: 30px;
+      padding: 4px 30px 4px 10px;
+      font-size: 0.75rem;
+      background-position: right 9px center;
+      background-size: 13px 13px;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-block-start: 20px;
+      padding-block-start: 16px;
+      border-block-start: 1px solid var(--border);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>
+          <svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+          Tona
+        </h1>
+        <div class="sub">Text-to-Speech untuk model Gemini (3.8 Flash, 3.8 Flash-Lite, 2.5) dengan 86 bahasa</div>
+      </div>
+      <div class="flex">
+        <select id="themeSelect" class="theme-select" aria-label="Tema Tampilan">
+          <option value="system">Tema: System</option>
+          <option value="light">Tema: Light</option>
+          <option value="dark">Tema: Dark</option>
+        </select>
+        <a class="btn btn-sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ambil API Key</a>
+        <a class="btn btn-sm" href="https://ai.dev/rate-limit" target="_blank" rel="noopener">Dasbor Kuota</a>
+      </div>
+    </header>
+
+    <!-- MAIN MENU TABS -->
+    <nav class="main-nav" role="tablist" aria-label="Menu Utama">
+      <button type="button" class="nav-tab" role="tab" id="nav-studio" aria-controls="panel-studio" aria-selected="true" data-tab="studio">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        Studio
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="nav-settings" aria-controls="panel-settings" aria-selected="false" data-tab="settings">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="7.5" cy="15.5" r="5.5"/>
+          <path d="m21 2-9.6 9.6"/>
+          <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+        </svg>
+        API &amp; Kuota
+      </button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: STUDIO -->
+      <section id="panel-studio" role="tabpanel" aria-labelledby="nav-studio">
+        <div id="missingKeyNotice" class="notice-bar hidden">
+          <span>API Key belum diisi. Masukkan Google AI API Key terlebih dahulu untuk membuat audio.</span>
+          <button type="button" class="btn btn-sm" id="goToApiBtn">Buka Pengaturan API</button>
+        </div>
+
+        <div class="studio-grid">
+          <!-- LEFT COLUMN: VOICE & MODEL SETTINGS -->
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title">Pengaturan Model &amp; Suara</h2>
+            </div>
+
+            <div class="field">
+              <label for="modelSelect">Model Google AI TTS</label>
+              <select id="modelSelect">
+                <option value="gemini-3.8-flash-tts">gemini-3.8-flash-tts (Terbaik &amp; Ekspresif)</option>
+                <option value="gemini-3.8-flash-lite-tts">gemini-3.8-flash-lite-tts (Cepat &amp; Ringan)</option>
+                <option value="gemini-2.5-flash-preview-tts">gemini-2.5-flash-preview-tts (Cadangan 2.5)</option>
+                <option value="gemini-2.5-pro-preview-tts">gemini-2.5-pro-preview-tts (Cadangan Pro 2.5)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="langSelect">Bahasa &amp; Arah Teks</label>
+              <select id="langSelect"></select>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Mode Pembicara" style="margin-block-end: 14px;">
+              <button type="button" class="seg-btn" role="tab" aria-selected="true" data-mode="single">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                1 Pembicara
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="multi">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                2 Pembicara
+              </button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="segments">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="8" x2="21" y1="6" y2="6"/>
+                  <line x1="8" x2="21" y1="12" y2="12"/>
+                  <line x1="8" x2="21" y1="18" y2="18"/>
+                  <line x1="3" x2="3.01" y1="6" y2="6"/>
+                  <line x1="3" x2="3.01" y1="12" y2="12"/>
+                  <line x1="3" x2="3.01" y1="18" y2="18"/>
+                </svg>
+                Per Segmen
+              </button>
+            </div>
+
+            <div class="field">
+              <label for="voiceFilter">Filter Suara</label>
+              <select id="voiceFilter">
+                <option value="all">Semua Suara (30 Studio + Library)</option>
+                <option value="Female">Wanita (Female)</option>
+                <option value="Male">Pria (Male)</option>
+                <option value="extended">Hanya Extended Library</option>
+              </select>
+            </div>
+
+            <!-- SINGLE SPEAKER VOICE SETTINGS -->
+            <div id="singleVoiceSettings">
+              <div class="field">
+                <label for="voice1">Pilih Suara</label>
+                <select id="voice1"></select>
+              </div>
+
+              <div class="field" style="margin-block-end: 0;">
+                <label for="styleInput">Gaya / Emosi Penyampaian</label>
+                <select id="styleInput"></select>
+              </div>
+            </div>
+
+            <!-- MULTI SPEAKER VOICE SETTINGS -->
+            <div id="multiVoiceSettings" class="hidden">
+              <div class="row-2">
+                <div>
+                  <label for="sp1Name">Nama Pembicara 1</label>
+                  <input type="text" id="sp1Name" value="Rina" />
+                </div>
+                <div>
+                  <label for="voiceSp1">Suara Pembicara 1</label>
+                  <select id="voiceSp1"></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="sp1Style">Gaya Pembicara 1</label>
+                <select id="sp1Style"></select>
+              </div>
+              <div class="row-2">
+                <div>
+                  <label for="sp2Name">Nama Pembicara 2</label>
+                  <input type="text" id="sp2Name" value="Budi" />
+                </div>
+                <div>
+                  <label for="voiceSp2">Suara Pembicara 2</label>
+                  <select id="voiceSp2"></select>
+                </div>
+              </div>
+              <div class="field" style="margin-block-end: 0;">
+                <label for="sp2Style">Gaya Pembicara 2</label>
+                <select id="sp2Style"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: SCRIPT, GENERATE & AUDIO OUTPUT -->
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title" id="scriptHeading">Naskah Voice Over</h2>
+              <span id="charCount" class="muted small tabular">0 karakter</span>
+            </div>
+
+            <div id="singleScriptWrap">
+              <div class="field">
+                <textarea id="textInput" aria-label="Naskah Voice Over" placeholder="Tulis naskah dalam bahasa apa pun yang didukung Google AI TTS..."></textarea>
+              </div>
+
+              <div class="chip-row" style="margin-block-end: 10px;">
+                <span class="chip-label">Tag ekspresi:</span>
+                <button type="button" class="chip mono tag-btn" data-tag="<short pause>">&lt;short pause&gt;</button>
+                <button type="button" class="chip mono tag-btn" data-tag="<long pause>">&lt;long pause&gt;</button>
+                <button type="button" class="chip mono tag-btn" data-tag="<laugh>">&lt;laugh&gt;</button>
+                <button type="button" class="chip mono tag-btn" data-tag="<sigh>">&lt;sigh&gt;</button>
+                <button type="button" class="chip mono tag-btn" data-tag="<gasp>">&lt;gasp&gt;</button>
+                <button type="button" class="chip mono tag-btn" data-tag="<chuckle>">&lt;chuckle&gt;</button>
+                <button type="button" class="chip mono tag-btn" data-tag="<whispering>">&lt;whispering&gt;</button>
+              </div>
+
+              <div class="flex">
+                <span class="chip-label">Contoh cepat:</span>
+                <button type="button" class="btn btn-sm sample-btn" data-lang="id">Indonesia</button>
+                <button type="button" class="btn btn-sm sample-btn" data-lang="ar">Arab</button>
+                <button type="button" class="btn btn-sm sample-btn" data-lang="en">Inggris</button>
+                <button type="button" class="btn btn-sm sample-btn" data-lang="mix">Campur ID-AR-EN</button>
+              </div>
+            </div>
+
+            <div id="multiScriptWrap" class="hidden">
+              <div class="field" style="margin-block-end: 0;">
+                <label for="multiScript">Format dialog: <code>Nama: teks</code> per baris</label>
+                <textarea id="multiScript">Rina: Halo semuanya! Selamat datang di podcast hari ini. &lt;short pause&gt; Kamu sudah coba fitur suara Google AI terbaru?
+Budi: Sudah dong! &lt;chuckle&gt; Bahkan sekarang bisa campur Bahasa Indonesia, English, dan العربية dengan sangat natural.</textarea>
+              </div>
+            </div>
+
+            <div id="segmentScriptWrap" class="hidden">
+              <div class="field" style="margin-block-end: 0;">
+                <label for="segmentScript">1 baris = 1 segmen audio (opsional: <code>nama-scene | teks</code>)</label>
+                <textarea id="segmentScript" placeholder="scene-1 | Selamat datang di video penjelasan hari ini.&#10;scene-2 | Mari kita lihat cara kerjanya langkah demi langkah.&#10;scene-3 | Terima kasih sudah menonton.">scene-1 | Selamat datang di video penjelasan hari ini.
+scene-2 | Mari kita lihat cara kerjanya langkah demi langkah.
+scene-3 | Terima kasih sudah menonton.</textarea>
+              </div>
+            </div>
+
+            <div class="footer-actions">
+              <div class="muted small">Output: <strong>WAV 24 kHz Mono</strong></div>
+              <button type="button" class="btn btn-primary" id="generateBtn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                Generate Voice Over
+              </button>
+            </div>
+
+            <div id="genStatus" class="status-msg" role="status" aria-live="polite"></div>
+
+            <!-- AUDIO RESULT -->
+            <div id="playerBox" class="player-card hidden">
+              <div class="flex" style="justify-content: space-between;">
+                <strong>Hasil Audio</strong>
+                <span id="audioMeta" class="muted small tabular"></span>
+              </div>
+              <audio id="audioPlayer" controls></audio>
+              <div class="flex" style="justify-content: space-between;">
+                <div class="flex">
+                  <span class="muted small">Kecepatan:</span>
+                  <button type="button" class="btn btn-sm speed-btn" data-speed="0.85">0.85x</button>
+                  <button type="button" class="btn btn-sm speed-btn" data-speed="1">1x</button>
+                  <button type="button" class="btn btn-sm speed-btn" data-speed="1.15">1.15x</button>
+                  <button type="button" class="btn btn-sm speed-btn" data-speed="1.3">1.3x</button>
+                </div>
+                <a id="downloadLink" class="btn btn-primary btn-sm" download="voice-over.wav">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" x2="12" y1="15" y2="3"/>
+                  </svg>
+                  Download WAV
+                </a>
+              </div>
+            </div>
+
+            <!-- SEGMENT RESULTS -->
+            <div id="segmentResultsBox" class="player-card hidden">
+              <div class="flex" style="justify-content: space-between;">
+                <strong>Hasil Segmen (<span id="segmentTotalDur" class="tabular">0.00s</span>)</strong>
+                <button type="button" class="btn btn-primary btn-sm" id="downloadManifestBtn">Download Manifest JSON</button>
+              </div>
+              <div id="segmentResultsList" class="segment-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIWAYAT AUDIO TERSIMPAN (DI BAWAH STUDIO) -->
+        <div class="card" style="margin-block-start: 16px;">
+          <div class="section-head">
+            <h2 class="section-title" style="display:flex; align-items:center; gap:8px;">
+              Riwayat Audio Tersimpan
+              <span id="historyBadge" class="nav-count hidden">0</span>
+            </h2>
+            <button type="button" class="btn btn-sm" id="clearHistoryBtn">Bersihkan Riwayat</button>
+          </div>
+          <div id="historyList">
+            <div class="empty-state">
+              <p style="margin:0;">Belum ada audio tersimpan. Buat voice over pertama Anda di atas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: API & KUOTA -->
+      <section id="panel-settings" role="tabpanel" aria-labelledby="nav-settings" class="hidden">
+        <div class="studio-grid">
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title">API Key &amp; Perpustakaan Suara</h2>
+            </div>
+
+            <div class="field">
+              <label for="apiKey">Google AI API Key</label>
+              <div class="flex" style="flex-wrap: nowrap;">
+                <input
+                  type="password"
+                  id="apiKey"
+                  placeholder="Tempel AIzaSy... dari aistudio.google.com/apikey"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+                <button class="btn btn-icon" type="button" id="toggleKeyBtn" aria-label="Tampilkan atau sembunyikan API Key" aria-pressed="false" title="Tampilkan atau sembunyikan">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+                <button class="btn btn-icon" type="button" id="clearKeyBtn" aria-label="Hapus API Key" title="Hapus API Key">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 6h18"/>
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+              <span class="hint">Disimpan secara lokal di browser Anda (localStorage) dan tidak dikirim ke server lain selain Google AI API.</span>
+            </div>
+
+            <div class="flex">
+              <button class="btn" type="button" id="checkApiBtn">Cek Koneksi &amp; Daftar Model</button>
+              <button class="btn" type="button" id="loadExtVoicesBtn">Muat Extended Voices (200+)</button>
+            </div>
+
+            <div id="apiStatus" class="status-msg" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title">Kuota Gratis Real-Time</h2>
+              <span class="muted small">Dihitung per model</span>
+            </div>
+
+            <div class="row-2">
+              <div>
+                <label for="rpdCapInput">Batas Harian (RPD)</label>
+                <input type="number" id="rpdCapInput" min="1" inputmode="numeric" value="10" />
+              </div>
+              <div>
+                <label for="rpmCapInput">Batas Per Menit (RPM)</label>
+                <input type="number" id="rpmCapInput" min="1" inputmode="numeric" value="3" />
+              </div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-head">
+                <span><strong>Kuota Harian (RPD)</strong> (<span id="rpdModelLabel" class="muted mono"></span>)</span>
+                <span id="rpdText" class="tabular">0 / 10</span>
+              </div>
+              <div class="bar"><div id="rpdBar"></div></div>
+              <div class="muted small" style="margin-block-start: 8px;">
+                Reset berikutnya: <strong id="resetCountdown" class="tabular">-</strong> (00:00 Waktu Pasifik)
+              </div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-head">
+                <span><strong>Permintaan Per Menit (RPM Live 60 detik)</strong></span>
+                <span id="rpmText" class="tabular">0 / 3</span>
+              </div>
+              <div class="bar"><div id="rpmBar"></div></div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-head">
+                <span><strong>Token Per Menit (TPM Live 60 detik)</strong></span>
+                <span id="tpmText" class="tabular">0 / 10.000</span>
+              </div>
+              <div class="bar"><div id="tpmBar"></div></div>
+              <div class="muted small" style="margin-block-start: 8px;">
+                Total token terpakai hari ini: <strong id="dailyTokensText" class="tabular">0</strong> token
+              </div>
+            </div>
+
+            <div id="cooldownBox" class="status-msg status-warn" role="status" aria-live="polite"></div>
+
+            <div class="footer-actions">
+              <button type="button" class="btn btn-sm" id="resetLocalQuotaBtn">Reset Penghitung Lokal</button>
+              <span class="muted small">Berdasarkan pencatatan lokal, <code>usageMetadata</code>, dan respons <code>429</code></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // All 86 official Google Gemini-TTS supported BCP-47 languages
+      const SUPPORTED_LANGUAGES = [
+        { code: "af-ZA", name: "Afrikaans (South Africa)" },
+        { code: "sq-AL", name: "Albanian (Albania)" },
+        { code: "am-ET", name: "Amharic (Ethiopia)" },
+        { code: "ar-EG", name: "Arabic (Egypt)", rtl: true },
+        { code: "ar-001", name: "Arabic (World)", rtl: true },
+        { code: "hy-AM", name: "Armenian (Armenia)" },
+        { code: "az-AZ", name: "Azerbaijani (Azerbaijan)" },
+        { code: "bn-BD", name: "Bangla (Bangladesh)" },
+        { code: "eu-ES", name: "Basque (Spain)" },
+        { code: "be-BY", name: "Belarusian (Belarus)" },
+        { code: "bg-BG", name: "Bulgarian (Bulgaria)" },
+        { code: "my-MM", name: "Burmese (Myanmar)" },
+        { code: "ca-ES", name: "Catalan (Spain)" },
+        { code: "ceb-PH", name: "Cebuano (Philippines)" },
+        { code: "cmn-CN", name: "Chinese, Mandarin (China)" },
+        { code: "hr-HR", name: "Croatian (Croatia)" },
+        { code: "cs-CZ", name: "Czech (Czech Republic)" },
+        { code: "da-DK", name: "Danish (Denmark)" },
+        { code: "nl-NL", name: "Dutch (Netherlands)" },
+        { code: "en-AU", name: "English (Australia)" },
+        { code: "en-IN", name: "English (India)" },
+        { code: "en-GB", name: "English (United Kingdom)" },
+        { code: "en-US", name: "English (United States)" },
+        { code: "et-EE", name: "Estonian (Estonia)" },
+        { code: "fil-PH", name: "Filipino (Philippines)" },
+        { code: "fi-FI", name: "Finnish (Finland)" },
+        { code: "fr-CA", name: "French (Canada)" },
+        { code: "fr-FR", name: "French (France)" },
+        { code: "gl-ES", name: "Galician (Spain)" },
+        { code: "ka-GE", name: "Georgian (Georgia)" },
+        { code: "de-DE", name: "German (Germany)" },
+        { code: "el-GR", name: "Greek (Greece)" },
+        { code: "gu-IN", name: "Gujarati (India)" },
+        { code: "ht-HT", name: "Haitian Creole (Haiti)" },
+        { code: "he-IL", name: "Hebrew (Israel)", rtl: true },
+        { code: "hi-IN", name: "Hindi (India)" },
+        { code: "hu-HU", name: "Hungarian (Hungary)" },
+        { code: "is-IS", name: "Icelandic (Iceland)" },
+        { code: "id-ID", name: "Indonesian (Indonesia)" },
+        { code: "it-IT", name: "Italian (Italy)" },
+        { code: "ja-JP", name: "Japanese (Japan)" },
+        { code: "jv-JV", name: "Javanese (Java)" },
+        { code: "kn-IN", name: "Kannada (India)" },
+        { code: "kok-IN", name: "Konkani (India)" },
+        { code: "ko-KR", name: "Korean (South Korea)" },
+        { code: "lo-LA", name: "Lao (Laos)" },
+        { code: "la-VA", name: "Latin (Vatican City)" },
+        { code: "lv-LV", name: "Latvian (Latvia)" },
+        { code: "lt-LT", name: "Lithuanian (Lithuania)" },
+        { code: "lb-LU", name: "Luxembourgish (Luxembourg)" },
+        { code: "mk-MK", name: "Macedonian (North Macedonia)" },
+        { code: "mai-IN", name: "Maithili (India)" },
+        { code: "mg-MG", name: "Malagasy (Madagascar)" },
+        { code: "ms-MY", name: "Malay (Malaysia)" },
+        { code: "ml-IN", name: "Malayalam (India)" },
+        { code: "mr-IN", name: "Marathi (India)" },
+        { code: "mn-MN", name: "Mongolian (Mongolia)" },
+        { code: "ne-NP", name: "Nepali (Nepal)" },
+        { code: "nb-NO", name: "Norwegian, Bokmal (Norway)" },
+        { code: "nn-NO", name: "Norwegian, Nynorsk (Norway)" },
+        { code: "or-IN", name: "Odia (India)" },
+        { code: "ps-AF", name: "Pashto (Afghanistan)", rtl: true },
+        { code: "fa-IR", name: "Persian (Iran)", rtl: true },
+        { code: "pl-PL", name: "Polish (Poland)" },
+        { code: "pt-BR", name: "Portuguese (Brazil)" },
+        { code: "pt-PT", name: "Portuguese (Portugal)" },
+        { code: "pa-IN", name: "Punjabi (India)" },
+        { code: "ro-RO", name: "Romanian (Romania)" },
+        { code: "ru-RU", name: "Russian (Russia)" },
+        { code: "sr-RS", name: "Serbian (Serbia)" },
+        { code: "sd-IN", name: "Sindhi (India)", rtl: true },
+        { code: "si-LK", name: "Sinhala (Sri Lanka)" },
+        { code: "sk-SK", name: "Slovak (Slovakia)" },
+        { code: "sl-SI", name: "Slovenian (Slovenia)" },
+        { code: "es-419", name: "Spanish (Latin America)" },
+        { code: "es-MX", name: "Spanish (Mexico)" },
+        { code: "es-ES", name: "Spanish (Spain)" },
+        { code: "sw-KE", name: "Swahili (Kenya)" },
+        { code: "sv-SE", name: "Swedish (Sweden)" },
+        { code: "ta-IN", name: "Tamil (India)" },
+        { code: "te-IN", name: "Telugu (India)" },
+        { code: "th-TH", name: "Thai (Thailand)" },
+        { code: "tr-TR", name: "Turkish (Turkey)" },
+        { code: "uk-UA", name: "Ukrainian (Ukraine)" },
+        { code: "ur-PK", name: "Urdu (Pakistan)", rtl: true },
+        { code: "vi-VN", name: "Vietnamese (Vietnam)" }
+      ];
+
+      const RTL_PREFIXES = new Set(["ar", "he", "fa", "ur", "ps", "sd"]);
+
+      const PREBUILT_VOICES = [
+        { name: "Kore", gender: "Female", desc: "Firm & jelas" },
+        { name: "Puck", gender: "Male", desc: "Upbeat & hidup" },
+        { name: "Zephyr", gender: "Female", desc: "Bright & jernih" },
+        { name: "Charon", gender: "Male", desc: "Informative & tenang" },
+        { name: "Aoede", gender: "Female", desc: "Breezy & natural" },
+        { name: "Fenrir", gender: "Male", desc: "Excitable & bersemangat" },
+        { name: "Leda", gender: "Female", desc: "Youthful & segar" },
+        { name: "Orus", gender: "Male", desc: "Firm & berwibawa" },
+        { name: "Sulafat", gender: "Female", desc: "Warm & hangat" },
+        { name: "Achird", gender: "Male", desc: "Friendly & bersahabat" },
+        { name: "Callirrhoe", gender: "Female", desc: "Easy-going & santai" },
+        { name: "Umbriel", gender: "Male", desc: "Easy-going & santai" },
+        { name: "Autonoe", gender: "Female", desc: "Bright & ceria" },
+        { name: "Enceladus", gender: "Male", desc: "Breathy & lembut" },
+        { name: "Iapetus", gender: "Male", desc: "Clear & bersih" },
+        { name: "Algieba", gender: "Male", desc: "Smooth & halus" },
+        { name: "Despina", gender: "Female", desc: "Smooth & lembut" },
+        { name: "Erinome", gender: "Female", desc: "Clear & artikulatif" },
+        { name: "Algenib", gender: "Male", desc: "Gravelly & berat" },
+        { name: "Rasalgethi", gender: "Male", desc: "Informative narator" },
+        { name: "Laomedeia", gender: "Female", desc: "Upbeat & positif" },
+        { name: "Achernar", gender: "Female", desc: "Soft & hangat" },
+        { name: "Alnilam", gender: "Male", desc: "Firm & percaya diri" },
+        { name: "Schedar", gender: "Male", desc: "Even & stabil" },
+        { name: "Gacrux", gender: "Female", desc: "Mature & dewasa" },
+        { name: "Pulcherrima", gender: "Male", desc: "Forward & tegas" },
+        { name: "Zubenelgenubi", gender: "Male", desc: "Casual & kasual" },
+        { name: "Vindemiatrix", gender: "Female", desc: "Gentle & halus" },
+        { name: "Sadachbia", gender: "Male", desc: "Lively & dinamis" },
+        { name: "Sadaltager", gender: "Male", desc: "Knowledgeable" }
+      ];
+
+      const MODEL_DEFAULTS = {
+        "gemini-3.8-flash-tts": { rpd: 10, rpm: 3, tpm: 10000 },
+        "gemini-3.8-flash-lite-tts": { rpd: 10, rpm: 3, tpm: 10000 },
+        "gemini-2.5-flash-preview-tts": { rpd: 15, rpm: 3, tpm: 10000 },
+        "gemini-2.5-pro-preview-tts": { rpd: 10, rpm: 2, tpm: 10000 }
+      };
+
+      const SAMPLES = {
+        id: {
+          lang: "id-ID",
+          style: "Warm, natural, and expressive like a friendly storyteller",
+          text: "Selamat datang! <short pause> Tahukah kamu? Dengan teknologi suara terbaru dari Google AI, narasi Bahasa Indonesia kini terdengar sangat alami, lengkap dengan jeda napas dan emosi. <chuckle> Yuk, langsung kita dengarkan hasilnya!"
+        },
+        ar: {
+          lang: "ar-EG",
+          style: "Warm, eloquent, and clear Arabic narrator",
+          text: "أهلاً ومرحباً بكم! <short pause> اليوم نختبر تقنية تحويل النص إلى كلام باللغة العربية بصوتٍ طبيعيٍّ ومعبّر. <sigh> ما أجمل أن نسمع الكلمات تنبضُ بالحياة والوضوح!"
+        },
+        en: {
+          lang: "en-US",
+          style: "Upbeat, warm, and conversational podcast host",
+          text: "Hey there, welcome back! <short pause> Honestly, I wasn't expecting the voice quality to sound this human. <laugh> Let's dive right into today's episode!"
+        },
+        mix: {
+          lang: "auto",
+          style: "Friendly, articulate, smooth multilingual delivery",
+          text: "Assalamualaikum dan halo semuanya! <short pause> السلام عليكم ورحمة الله وبركاته. Welcome to our multilingual voice test, di mana kita bisa menggabungkan Bahasa Indonesia, العربية, dan English dalam satu tarikan napas dengan mulus!"
+        }
+      };
+
+      const STATUS_ICONS = {
+        ok: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+        warn: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>`,
+        err: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>`
+      };
+
+      const el = (id) => document.getElementById(id);
+      let extendedVoices = [];
+      let currentMode = "single";
+      let cooldownUntil = 0;
+      let historyItems = [];
+      let currentObjectUrl = null;
+
+      // Top-level Menu Tabs
+      const navTabs = [...document.querySelectorAll(".nav-tab")];
+      function switchTab(tabName) {
+        navTabs.forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.setAttribute("aria-selected", String(active));
+          el(`panel-${btn.dataset.tab}`).classList.toggle("hidden", !active);
+        });
+      }
+
+      navTabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            const next = navTabs[(idx + 1) % navTabs.length];
+            next.focus();
+            switchTab(next.dataset.tab);
+          } else if (e.key === "ArrowLeft") {
+            const prev = navTabs[(idx - 1 + navTabs.length) % navTabs.length];
+            prev.focus();
+            switchTab(prev.dataset.tab);
+          }
+        });
+      });
+
+      el("goToApiBtn").addEventListener("click", () => switchTab("settings"));
+
+      // Populate all 86 languages + auto-detect
+      function populateLanguages() {
+        const sel = el("langSelect");
+        sel.innerHTML = "";
+
+        const autoOpt = document.createElement("option");
+        autoOpt.value = "auto";
+        autoOpt.textContent = "Otomatis / Deteksi Campur (Auto)";
+        sel.appendChild(autoOpt);
+
+        const group = document.createElement("optgroup");
+        group.label = `Semua Bahasa Didukung (${SUPPORTED_LANGUAGES.length})`;
+        SUPPORTED_LANGUAGES.forEach(l => {
+          const opt = document.createElement("option");
+          opt.value = l.code;
+          opt.textContent = `${l.name} (${l.code})`;
+          group.appendChild(opt);
+        });
+        sel.appendChild(group);
+      }
+      populateLanguages();
+
+      // API Key state
+      function updateMissingKeyNotice() {
+        const hasKey = Boolean(el("apiKey").value.trim());
+        el("missingKeyNotice").classList.toggle("hidden", hasKey);
+      }
+
+      el("apiKey").value = localStorage.getItem("g_tts_api_key") || "";
+      updateMissingKeyNotice();
+
+      function saveApiKey() {
+        localStorage.setItem("g_tts_api_key", el("apiKey").value.trim());
+        updateMissingKeyNotice();
+        renderQuota();
+      }
+      el("apiKey").addEventListener("input", saveApiKey);
+
+      el("toggleKeyBtn").addEventListener("click", () => {
+        const inp = el("apiKey");
+        const isHidden = inp.type === "password";
+        inp.type = isHidden ? "text" : "password";
+        el("toggleKeyBtn").setAttribute("aria-pressed", String(isHidden));
+      });
+
+      el("clearKeyBtn").addEventListener("click", () => {
+        el("apiKey").value = "";
+        localStorage.removeItem("g_tts_api_key");
+        updateMissingKeyNotice();
+        showStatus("apiStatus", "API Key dihapus dari browser.", "warn");
+        renderQuota();
+      });
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[s]));
+      }
+
+      function showStatus(id, msg, type = "ok") {
+        const box = el(id);
+        if (!msg) {
+          box.classList.remove("visible");
+          box.innerHTML = "";
+          return;
+        }
+        box.className = `status-msg visible status-${type}`;
+        box.innerHTML = `${STATUS_ICONS[type] || ""}<span class="status-msg-text">${escapeHtml(msg)}</span>`;
+      }
+
+      // Pacific Date key for accurate RPD reset
+      function getPacificDayKey() {
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/Los_Angeles",
+          year: "numeric", month: "2-digit", day: "2-digit"
+        }).format(new Date());
+      }
+
+      function getCountdownToPacificMidnight() {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit"
+        }).formatToParts(new Date());
+        const map = {};
+        parts.forEach(p => { if (p.type !== "literal") map[p.type] = Number(p.value); });
+        const secPassed = (map.hour % 24) * 3600 + map.minute * 60 + map.second;
+        const secLeft = Math.max(0, 86400 - secPassed);
+        const h = String(Math.floor(secLeft / 3600)).padStart(2, "0");
+        const m = String(Math.floor((secLeft % 3600) / 60)).padStart(2, "0");
+        const s = String(secLeft % 60).padStart(2, "0");
+        return `${h}:${m}:${s}`;
+      }
+
+      function getQuotaStorageKey() {
+        const key = el("apiKey").value.trim();
+        const suffix = key ? key.slice(-6) : "nokey";
+        const model = el("modelSelect").value;
+        return `g_tts_quota_${suffix}_${model}`;
+      }
+
+      function getQuotaState() {
+        const day = getPacificDayKey();
+        const raw = localStorage.getItem(getQuotaStorageKey());
+        let data = raw ? JSON.parse(raw) : null;
+        if (!data || data.day !== day) {
+          data = { day, dailyCount: 0, dailyTokens: 0, events: [] };
+        }
+        const now = Date.now();
+        data.events = (data.events || []).filter(ev => now - ev.ts < 60000);
+        return data;
+      }
+
+      function saveQuotaState(data) {
+        localStorage.setItem(getQuotaStorageKey(), JSON.stringify(data));
+      }
+
+      function recordUsage(tokens) {
+        const data = getQuotaState();
+        data.dailyCount += 1;
+        data.dailyTokens += tokens;
+        data.events.push({ ts: Date.now(), tokens });
+        saveQuotaState(data);
+        renderQuota();
+      }
+
+      function syncCapsFromModel() {
+        const model = el("modelSelect").value;
+        const def = MODEL_DEFAULTS[model] || { rpd: 10, rpm: 3, tpm: 10000 };
+        el("rpdCapInput").value = def.rpd;
+        el("rpmCapInput").value = def.rpm;
+      }
+
+      function setBar(barEl, pct) {
+        const clamped = Math.min(100, Math.max(0, pct));
+        barEl.style.width = clamped + "%";
+        barEl.style.background = clamped >= 90 ? "var(--err)" : clamped >= 65 ? "var(--warn)" : "var(--ok)";
+      }
+
+      function renderQuota() {
+        const model = el("modelSelect").value;
+        const def = MODEL_DEFAULTS[model] || { rpd: 10, rpm: 3, tpm: 10000 };
+        const rpdCap = Math.max(1, Number(el("rpdCapInput").value) || def.rpd);
+        const rpmCap = Math.max(1, Number(el("rpmCapInput").value) || def.rpm);
+        const tpmCap = def.tpm;
+
+        const data = getQuotaState();
+        const rpmNow = data.events.length;
+        const tpmNow = data.events.reduce((sum, e) => sum + (e.tokens || 0), 0);
+
+        el("rpdModelLabel").textContent = model;
+        el("rpdText").textContent = `${data.dailyCount} / ${rpdCap}`;
+        el("rpmText").textContent = `${rpmNow} / ${rpmCap}`;
+        el("tpmText").textContent = `${tpmNow.toLocaleString("id-ID")} / ${tpmCap.toLocaleString("id-ID")}`;
+        el("dailyTokensText").textContent = data.dailyTokens.toLocaleString("id-ID");
+        el("resetCountdown").textContent = getCountdownToPacificMidnight();
+
+        setBar(el("rpdBar"), (data.dailyCount / rpdCap) * 100);
+        setBar(el("rpmBar"), (rpmNow / rpmCap) * 100);
+        setBar(el("tpmBar"), (tpmNow / tpmCap) * 100);
+
+        if (cooldownUntil > Date.now()) {
+          const left = Math.ceil((cooldownUntil - Date.now()) / 1000);
+          showStatus("cooldownBox", `Rate limit aktif: tunggu ${left} detik sebelum request berikutnya.`, "warn");
+        } else {
+          showStatus("cooldownBox", "");
+        }
+      }
+
+      setInterval(renderQuota, 1000);
+      el("rpdCapInput").addEventListener("input", renderQuota);
+      el("rpmCapInput").addEventListener("input", renderQuota);
+      el("modelSelect").addEventListener("change", () => {
+        syncCapsFromModel();
+        renderQuota();
+      });
+
+      el("resetLocalQuotaBtn").addEventListener("click", () => {
+        localStorage.removeItem(getQuotaStorageKey());
+        cooldownUntil = 0;
+        renderQuota();
+      });
+
+      // Populate Voice Dropdowns
+      function populateVoices() {
+        const filter = el("voiceFilter").value;
+        const allList = [
+          ...PREBUILT_VOICES.map(v => ({
+            id: v.name,
+            label: `${v.name} (${v.gender === "Female" ? "P" : "L"}) : ${v.desc}`,
+            gender: v.gender,
+            isExtended: false
+          })),
+          ...extendedVoices
+        ];
+
+        const filtered = allList.filter(v => {
+          if (filter === "Female" || filter === "Male") return v.gender === filter;
+          if (filter === "extended") return v.isExtended;
+          return true;
+        });
+
+        const isEmptyExtended = filter === "extended" && filtered.length === 0;
+        const listToUse = isEmptyExtended ? [] : (filtered.length ? filtered : allList);
+
+        ["voice1", "voiceSp1", "voiceSp2"].forEach(selId => {
+          const sel = el(selId);
+          const prev = sel.value;
+          sel.innerHTML = "";
+          if (isEmptyExtended) {
+            const opt = document.createElement("option");
+            opt.value = "";
+            opt.textContent = "Extended Voices belum dimuat (buka menu API & Kuota)";
+            opt.disabled = true;
+            opt.selected = true;
+            sel.appendChild(opt);
+            return;
+          }
+          listToUse.forEach(v => {
+            const opt = document.createElement("option");
+            opt.value = v.id;
+            opt.textContent = v.label;
+            opt.dataset.extended = v.isExtended ? "1" : "0";
+            sel.appendChild(opt);
+          });
+          if (prev && [...sel.options].some(o => o.value === prev)) {
+            sel.value = prev;
+          } else if (selId === "voiceSp2" && sel.options.length > 1) {
+            sel.selectedIndex = 1;
+          }
+        });
+      }
+
+      el("voiceFilter").addEventListener("change", populateVoices);
+      populateVoices();
+      syncCapsFromModel();
+      renderQuota();
+
+      // Speaker Mode Segmented Tabs
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".seg-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          currentMode = btn.dataset.mode;
+          const isMulti = currentMode === "multi";
+          const isSegments = currentMode === "segments";
+          el("singleVoiceSettings").classList.toggle("hidden", isMulti);
+          el("multiVoiceSettings").classList.toggle("hidden", !isMulti);
+          el("singleScriptWrap").classList.toggle("hidden", currentMode !== "single");
+          el("multiScriptWrap").classList.toggle("hidden", !isMulti);
+          el("segmentScriptWrap").classList.toggle("hidden", !isSegments);
+          el("playerBox").classList.toggle("hidden", isSegments || !el("audioPlayer").src);
+          el("segmentResultsBox").classList.toggle("hidden", !isSegments || !segmentResults.length);
+          el("scriptHeading").textContent = isMulti
+            ? "Naskah Dialog"
+            : isSegments
+              ? "Naskah Per Segmen"
+              : "Naskah Voice Over";
+          updateCharOrSegmentCount();
+        });
+      });
+
+      // Language direction & char counter
+      function isRtlLang(code) {
+        if (!code || code === "auto") return false;
+        const prefix = code.split("-")[0].toLowerCase();
+        return RTL_PREFIXES.has(prefix);
+      }
+
+      function updateTextDirection() {
+        const rtl = isRtlLang(el("langSelect").value);
+        [el("textInput"), el("multiScript"), el("segmentScript")].forEach(ta => {
+          ta.dir = rtl ? "rtl" : "auto";
+          ta.classList.toggle("rtl-font", rtl);
+        });
+      }
+      el("langSelect").addEventListener("change", updateTextDirection);
+
+      function updateCharOrSegmentCount() {
+        if (currentMode === "segments") {
+          const segs = parseSegments();
+          el("charCount").textContent = `${segs.length} segmen`;
+        } else {
+          el("charCount").textContent = `${el("textInput").value.length} karakter`;
+        }
+      }
+
+      el("textInput").addEventListener("input", updateCharOrSegmentCount);
+      el("segmentScript").addEventListener("input", updateCharOrSegmentCount);
+
+      // Populate delivery style selects
+      const STYLE_OPTIONS = [
+        { value: "", label: "Normal / Default (Tanpa Gaya Khusus)" },
+        { value: "Warm, natural, and expressive like a friendly storyteller", label: "Narator Ramah & Bercerita" },
+        { value: "Warm, natural, and expressive like a friendly YouTube narrator", label: "Host YouTube Ramah" },
+        { value: "Calm, deep, authoritative documentary voice with measured pacing", label: "Dokumenter Tenang & Berwibawa" },
+        { value: "Upbeat, energetic, enthusiastic commercial delivery", label: "Iklan Ceria & Energik" },
+        { value: "Soft, gentle, heartfelt storytelling voice", label: "Lembut & Penuh Perasaan" },
+        { value: "Clear, formal, crisp news anchor tone", label: "Pembawa Berita Resmi" },
+        { value: "Whispering softly with suspense and mystery", label: "Berbisik & Penuh Misteri" },
+        { value: "Upbeat, warm, and conversational podcast host", label: "Host Podcast Santai" },
+        { value: "Cheerful and curious", label: "Ceria & Penuh Rasa Ingin Tahu" },
+        { value: "Calm and informative", label: "Tenang & Informatif" },
+        { value: "Warm, eloquent, and clear Arabic narrator", label: "Narator Fasih & Hangat" },
+        { value: "Friendly, articulate, smooth multilingual delivery", label: "Multibahasa Lancar & Ramah" }
+      ];
+
+      function populateStyleSelects() {
+        [
+          { id: "styleInput", defaultVal: "" },
+          { id: "sp1Style", defaultVal: "Cheerful and curious" },
+          { id: "sp2Style", defaultVal: "Calm and informative" }
+        ].forEach(({ id, defaultVal }) => {
+          const sel = el(id);
+          sel.innerHTML = "";
+          STYLE_OPTIONS.forEach(optData => {
+            const opt = document.createElement("option");
+            opt.value = optData.value;
+            opt.textContent = optData.label;
+            sel.appendChild(opt);
+          });
+          sel.value = defaultVal;
+        });
+      }
+      populateStyleSelects();
+
+      document.querySelectorAll(".tag-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ta = el("textInput");
+          const tag = btn.dataset.tag + " ";
+          const start = ta.selectionStart ?? ta.value.length;
+          const end = ta.selectionEnd ?? ta.value.length;
+          ta.value = ta.value.slice(0, start) + tag + ta.value.slice(end);
+          ta.focus();
+          ta.selectionStart = ta.selectionEnd = start + tag.length;
+          el("charCount").textContent = `${ta.value.length} karakter`;
+        });
+      });
+
+      document.querySelectorAll(".sample-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const s = SAMPLES[btn.dataset.lang];
+          if (!s) return;
+          el("langSelect").value = s.lang;
+          el("styleInput").value = s.style;
+          el("textInput").value = s.text;
+          updateTextDirection();
+          el("charCount").textContent = `${s.text.length} karakter`;
+        });
+      });
+
+      // Check API & models
+      el("checkApiBtn").addEventListener("click", async () => {
+        const key = el("apiKey").value.trim();
+        if (!key) return showStatus("apiStatus", "Masukkan Google AI API Key terlebih dahulu.", "err");
+        showStatus("apiStatus", "Memeriksa koneksi ke Google AI API...", "warn");
+        try {
+          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100", {
+            headers: { "x-goog-api-key": key }
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+          const ttsModels = (data.models || [])
+            .map(m => m.name.replace("models/", ""))
+            .filter(n => n.includes("tts"));
+
+          const modelSel = el("modelSelect");
+          let addedCount = 0;
+          ttsModels.forEach(modelId => {
+            if (![...modelSel.options].some(o => o.value === modelId)) {
+              const opt = document.createElement("option");
+              opt.value = modelId;
+              opt.textContent = `${modelId} (Dari API)`;
+              modelSel.appendChild(opt);
+              addedCount += 1;
+            }
+          });
+
+          const addedNote = addedCount > 0 ? ` (${addedCount} model baru ditambahkan ke daftar)` : "";
+          showStatus(
+            "apiStatus",
+            `API Key valid. Model TTS terdeteksi: ${ttsModels.length ? ttsModels.join(", ") : "Siap digunakan (3.8 Flash TTS)"}${addedNote}.`,
+            "ok"
+          );
+        } catch (err) {
+          showStatus("apiStatus", `Gagal terhubung: ${err.message}`, "err");
+        }
+      });
+
+      // Load Extended Voices (GET /v1beta/voices with pagination)
+      el("loadExtVoicesBtn").addEventListener("click", async () => {
+        const key = el("apiKey").value.trim();
+        if (!key) return showStatus("apiStatus", "Masukkan API Key terlebih dahulu untuk memuat Extended Voices.", "err");
+        showStatus("apiStatus", "Mengambil Extended Voice Library dari Google AI...", "warn");
+        try {
+          const allItems = [];
+          let pageToken = "";
+          for (let page = 0; page < 15; page++) {
+            const url = new URL("https://generativelanguage.googleapis.com/v1beta/voices");
+            url.searchParams.set("pageSize", "200");
+            if (pageToken) url.searchParams.set("pageToken", pageToken);
+
+            const res = await fetch(url.toString(), {
+              headers: { "x-goog-api-key": key }
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+            const items = data.voices || data.items || [];
+            allItems.push(...items);
+
+            pageToken = data.nextPageToken || "";
+            if (!pageToken || items.length === 0) break;
+          }
+
+          extendedVoices = allItems
+            .map(v => {
+              const id = v.id || v.voiceId || v.name;
+              const labelName = v.displayName || v.display_name || id;
+              const lang = v.languageCode || v.language || (v.labels && v.labels.language) || "";
+              const gender = v.gender || (v.labels && v.labels.gender) || "";
+              return {
+                id,
+                label: `[Ext] ${labelName}${lang ? " (" + lang + ")" : ""}`,
+                gender: /female/i.test(gender) ? "Female" : /male/i.test(gender) ? "Male" : "Other",
+                isExtended: true
+              };
+            })
+            .filter(v => v.id && !PREBUILT_VOICES.some(p => p.name === v.id));
+          populateVoices();
+          showStatus("apiStatus", `Berhasil memuat ${extendedVoices.length} suara tambahan dari Extended Voice Library.`, "ok");
+        } catch (err) {
+          showStatus("apiStatus", `Gagal memuat Extended Voices (${err.message}). 30 suara studio bawaan tetap bisa dipakai.`, "warn");
+        }
+      });
+
+      // Base64 -> WAV Blob (supports native WAV & raw PCM audio/L16)
+      function base64ToWavBlob(b64, mimeType = "") {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+        const isRiff = bytes.length >= 4 &&
+          bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46;
+        if (isRiff || mimeType.toLowerCase().includes("wav")) {
+          return new Blob([bytes], { type: "audio/wav" });
+        }
+
+        const rateMatch = /rate=(\d+)/i.exec(mimeType);
+        const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+        const numChannels = 1;
+        const bitsPerSample = 16;
+        const header = new ArrayBuffer(44);
+        const view = new DataView(header);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + bytes.length, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * numChannels * (bitsPerSample / 8), true);
+        view.setUint16(32, numChannels * (bitsPerSample / 8), true);
+        view.setUint16(34, bitsPerSample, true);
+        writeStr(36, "data");
+        view.setUint32(40, bytes.length, true);
+
+        return new Blob([header, bytes], { type: "audio/wav" });
+      }
+
+      function buildVoiceConfig(selectEl) {
+        const voiceVal = selectEl.value;
+        const isPrebuilt = PREBUILT_VOICES.some(v => v.name === voiceVal);
+        return isPrebuilt
+          ? { prebuiltVoiceConfig: { voiceName: voiceVal } }
+          : { voice: voiceVal };
+      }
+
+      let segmentResults = [];
+
+      function parseSegments() {
+        return el("segmentScript").value
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(Boolean)
+          .map((line, idx) => {
+            const sep = line.indexOf("|");
+            if (sep > 0) {
+              const rawName = line.slice(0, sep).trim().replace(/[^a-zA-Z0-9_-]+/g, "-");
+              const text = line.slice(sep + 1).trim();
+              if (text) return { name: rawName || `scene-${idx + 1}`, text };
+            }
+            return { name: `scene-${idx + 1}`, text: line };
+          });
+      }
+
+      async function getWavDurationSec(blob) {
+        const buf = await blob.slice(0, 64).arrayBuffer();
+        const view = new DataView(buf);
+        if (buf.byteLength >= 44) {
+          const byteRate = view.getUint32(28, true);
+          if (byteRate > 0) {
+            return Math.max(0, (blob.size - 44) / byteRate);
+          }
+        }
+        return 0;
+      }
+
+      function buildSinglePayload(model, lang, style, text) {
+        const is38 = model.startsWith("gemini-3.8");
+        const part = is38
+          ? (style ? { text, speechMetadata: { style } } : { text })
+          : { text: style ? `Say in a ${style} style: ${text}` : text };
+
+        const speechConfig = { voiceConfig: buildVoiceConfig(el("voice1")) };
+        if (lang !== "auto") speechConfig.languageCode = lang;
+
+        return {
+          contents: [{ parts: [part] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig
+          }
+        };
+      }
+
+      async function requestTtsAudio(key, model, payload) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": key
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          const errMsg = data?.error?.message || `HTTP ${res.status}`;
+          if (res.status === 429 || data?.error?.status === "RESOURCE_EXHAUSTED") {
+            const m = /retry in ([\d.]+)s/i.exec(errMsg);
+            const waitSec = m ? Math.ceil(Number(m[1])) : 60;
+            cooldownUntil = Date.now() + waitSec * 1000;
+            renderQuota();
+            throw new Error(`Kuota/Rate Limit tercapai (429 RESOURCE_EXHAUSTED). ${errMsg}\nTips: Tunggu ${waitSec} detik, atau ganti ke model cadangan (misal 3.8 Flash-Lite TTS).`);
+          }
+          throw new Error(errMsg);
+        }
+
+        const partsOut = data?.candidates?.[0]?.content?.parts || [];
+        const audioPart = partsOut.find(p => p.inlineData && p.inlineData.data);
+        if (!audioPart) {
+          const blockReason = data?.candidates?.[0]?.finishReason || data?.promptFeedback?.blockReason || "Tidak ada data audio yang dikembalikan.";
+          throw new Error(`Audio gagal dibuat (${blockReason}).`);
+        }
+
+        const wavBlob = base64ToWavBlob(audioPart.inlineData.data, audioPart.inlineData.mimeType || "");
+        const totalTokens = data?.usageMetadata?.totalTokenCount || 0;
+        const durationSec = await getWavDurationSec(wavBlob);
+        recordUsage(totalTokens);
+
+        return { wavBlob, totalTokens, durationSec };
+      }
+
+      function addHistoryRecord(title, model, totalTokens, wavBlob) {
+        const kb = (wavBlob.size / 1024).toFixed(1);
+        const histUrl = URL.createObjectURL(wavBlob);
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          createdAt: Date.now(),
+          title,
+          model,
+          tokens: totalTokens,
+          kb,
+          time: new Date().toLocaleTimeString("id-ID"),
+          blob: wavBlob
+        };
+        historyItems.unshift({ ...entry, url: histUrl });
+        renderHistory();
+        saveHistoryEntry(entry).catch(() => {});
+        return kb;
+      }
+
+      function renderSegmentResults() {
+        const box = el("segmentResultsBox");
+        const list = el("segmentResultsList");
+        if (!segmentResults.length || currentMode !== "segments") {
+          box.classList.add("hidden");
+          return;
+        }
+        box.classList.remove("hidden");
+
+        let cursor = 0;
+        const timelineItems = segmentResults.map(seg => {
+          const startSec = cursor;
+          const endSec = cursor + seg.durationSec;
+          cursor = endSec;
+          return { ...seg, startSec, endSec };
+        });
+
+        el("segmentTotalDur").textContent = `${cursor.toFixed(2)}s`;
+        list.innerHTML = timelineItems.map((seg, idx) => `
+          <div class="segment-item">
+            <div class="flex" style="justify-content: space-between; margin-block-end: 4px;">
+              <strong>${escapeHtml(seg.name)}</strong>
+              <span class="muted small tabular">${seg.startSec.toFixed(2)}s - ${seg.endSec.toFixed(2)}s (${seg.durationSec.toFixed(2)}s)</span>
+            </div>
+            <div class="muted small" style="margin-block-end: 6px;">${escapeHtml(seg.text)}</div>
+            <div class="flex">
+              <audio controls src="${seg.url}" style="height: 30px; flex: 1;"></audio>
+              <button type="button" class="btn btn-sm regen-seg-btn" data-index="${idx}">Ulang</button>
+              <a class="btn btn-sm" href="${seg.url}" download="${escapeHtml(seg.name)}.wav">WAV</a>
+            </div>
+          </div>
+        `).join("");
+
+        list.querySelectorAll(".regen-seg-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const idx = Number(btn.dataset.index);
+            const seg = segmentResults[idx];
+            const key = el("apiKey").value.trim();
+            if (!key || !seg) return;
+            const model = el("modelSelect").value;
+            const lang = el("langSelect").value;
+            const style = el("styleInput").value.trim();
+
+            btn.disabled = true;
+            btn.textContent = "...";
+            showStatus("genStatus", `Membuat ulang segmen ${seg.name}...`, "warn");
+            try {
+              const payload = buildSinglePayload(model, lang, style, seg.text);
+              const { wavBlob, totalTokens, durationSec } = await requestTtsAudio(key, model, payload);
+              if (seg.url) URL.revokeObjectURL(seg.url);
+              seg.url = URL.createObjectURL(wavBlob);
+              seg.durationSec = durationSec;
+              seg.tokens = totalTokens;
+              addHistoryRecord(`${seg.name}: ${seg.text.slice(0, 48)}`, model, totalTokens, wavBlob);
+              renderSegmentResults();
+              showStatus("genStatus", `Segmen ${seg.name} diperbarui (+${totalTokens} token).`, "ok");
+            } catch (err) {
+              showStatus("genStatus", err.message, "err");
+            } finally {
+              btn.disabled = false;
+              btn.textContent = "Ulang";
+            }
+          });
+        });
+      }
+
+      el("downloadManifestBtn").addEventListener("click", () => {
+        if (!segmentResults.length) return;
+        let cursor = 0;
+        const manifest = segmentResults.map((seg, idx) => {
+          const startSec = Number(cursor.toFixed(3));
+          const durationSec = Number(seg.durationSec.toFixed(3));
+          const endSec = Number((cursor + seg.durationSec).toFixed(3));
+          cursor += seg.durationSec;
+          return {
+            index: idx + 1,
+            name: seg.name,
+            file: `${seg.name}.wav`,
+            text: seg.text,
+            startSec,
+            endSec,
+            durationSec
+          };
+        });
+        const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "segments-manifest.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Generate Speech
+      el("generateBtn").addEventListener("click", async () => {
+        const key = el("apiKey").value.trim();
+        if (!key) return showStatus("genStatus", "Masukkan API Key Google AI di menu API & Kuota terlebih dahulu.", "err");
+
+        const model = el("modelSelect").value;
+        const is38 = model.startsWith("gemini-3.8");
+        const lang = el("langSelect").value;
+        const btn = el("generateBtn");
+        const originalBtnHtml = btn.innerHTML;
+
+        if (currentMode === "segments") {
+          const segs = parseSegments();
+          if (!segs.length) return showStatus("genStatus", "Naskah segmen tidak boleh kosong.", "err");
+
+          const style = el("styleInput").value.trim();
+          btn.disabled = true;
+          btn.innerHTML = `<span class="spinner" aria-hidden="true"></span> Memproses ${segs.length} segmen...`;
+
+          segmentResults.forEach(s => { if (s.url) URL.revokeObjectURL(s.url); });
+          segmentResults = [];
+          renderSegmentResults();
+
+          let totalTokAll = 0;
+          try {
+            for (let i = 0; i < segs.length; i++) {
+              const seg = segs[i];
+              showStatus("genStatus", `Membuat segmen ${i + 1}/${segs.length} (${seg.name})...`, "warn");
+              const payload = buildSinglePayload(model, lang, style, seg.text);
+              const { wavBlob, totalTokens, durationSec } = await requestTtsAudio(key, model, payload);
+              totalTokAll += totalTokens;
+              const segUrl = URL.createObjectURL(wavBlob);
+              segmentResults.push({
+                name: seg.name,
+                text: seg.text,
+                durationSec,
+                tokens: totalTokens,
+                url: segUrl
+              });
+              addHistoryRecord(`${seg.name}: ${seg.text.slice(0, 48)}`, model, totalTokens, wavBlob);
+              renderSegmentResults();
+            }
+            showStatus("genStatus", `Selesai! ${segs.length} segmen dibuat (+${totalTokAll} token total).`, "ok");
+          } catch (err) {
+            showStatus("genStatus", err.message, "err");
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalBtnHtml;
+          }
+          return;
+        }
+
+        let payload = null;
+        let previewTitle = "";
+
+        if (currentMode === "single") {
+          const text = el("textInput").value.trim();
+          const style = el("styleInput").value.trim();
+          if (!text) return showStatus("genStatus", "Naskah tidak boleh kosong.", "err");
+
+          previewTitle = `${el("voice1").value}: ${text.slice(0, 56)}${text.length > 56 ? "..." : ""}`;
+          payload = buildSinglePayload(model, lang, style, text);
+        } else {
+          const sp1 = el("sp1Name").value.trim() || "Speaker1";
+          const sp2 = el("sp2Name").value.trim() || "Speaker2";
+          const lines = el("multiScript").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          if (!lines.length) return showStatus("genStatus", "Naskah dialog tidak boleh kosong.", "err");
+
+          previewTitle = `${sp1} & ${sp2} (${lines.length} baris dialog)`;
+
+          let parts = [];
+          if (is38) {
+            parts = lines.map(line => {
+              const idx = line.indexOf(":");
+              let speaker = sp1;
+              let text = line;
+              if (idx > 0) {
+                const candidate = line.slice(0, idx).trim();
+                if (candidate.toLowerCase() === sp2.toLowerCase()) speaker = sp2;
+                else if (candidate.toLowerCase() === sp1.toLowerCase()) speaker = sp1;
+                text = line.slice(idx + 1).trim();
+              }
+              const style = speaker === sp1 ? el("sp1Style").value.trim() : el("sp2Style").value.trim();
+              const meta = style ? { speaker, style } : { speaker };
+              return { text, speechMetadata: meta };
+            });
+          } else {
+            parts = [{ text: lines.join("\n") }];
+          }
+
+          const speechConfig = {
+            multiSpeakerVoiceConfig: {
+              speakerVoiceConfigs: [
+                { speaker: sp1, voiceConfig: buildVoiceConfig(el("voiceSp1")) },
+                { speaker: sp2, voiceConfig: buildVoiceConfig(el("voiceSp2")) }
+              ]
+            }
+          };
+          if (lang !== "auto") speechConfig.languageCode = lang;
+
+          payload = {
+            contents: [{ parts }],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig
+            }
+          };
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner" aria-hidden="true"></span> Sedang membuat suara...`;
+        showStatus("genStatus", `Mengirim permintaan ke ${model}...`, "warn");
+
+        try {
+          const { wavBlob, totalTokens } = await requestTtsAudio(key, model, payload);
+          if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+          currentObjectUrl = URL.createObjectURL(wavBlob);
+
+          const audioEl = el("audioPlayer");
+          audioEl.src = currentObjectUrl;
+          el("downloadLink").href = currentObjectUrl;
+          el("downloadLink").download = `vo-${model}-${Date.now()}.wav`;
+          el("playerBox").classList.remove("hidden");
+
+          const kb = addHistoryRecord(previewTitle, model, totalTokens, wavBlob);
+          el("audioMeta").textContent = `${kb} KB, ${totalTokens} token`;
+          showStatus("genStatus", `Berhasil. Penggunaan dicatat (+1 request, +${totalTokens} token).`, "ok");
+
+          audioEl.play().catch(() => {});
+        } catch (err) {
+          showStatus("genStatus", err.message, "err");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalBtnHtml;
+        }
+      });
+
+      // Playback speed
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          el("audioPlayer").playbackRate = Number(btn.dataset.speed) || 1;
+        });
+      });
+
+      // IndexedDB persistence for audio history
+      const DB_NAME = "google_tts_studio_db";
+      const STORE_NAME = "history";
+      const MAX_HISTORY = 30;
+
+      function openHistoryDb() {
+        return new Promise((resolve, reject) => {
+          if (!("indexedDB" in window)) return reject(new Error("IndexedDB unavailable"));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveHistoryEntry(entry) {
+        const db = await openHistoryDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          store.put(entry);
+          const getAllReq = store.getAll();
+          getAllReq.onsuccess = () => {
+            const all = (getAllReq.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            all.slice(MAX_HISTORY).forEach(oldItem => store.delete(oldItem.id));
+          };
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      }
+
+      async function loadHistoryFromDb() {
+        try {
+          const db = await openHistoryDb();
+          const items = await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const req = tx.objectStore(STORE_NAME).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+          db.close();
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          historyItems = items.map(item => ({
+            ...item,
+            url: URL.createObjectURL(item.blob)
+          }));
+          renderHistory();
+        } catch {
+          // Ignore if IndexedDB is blocked in private mode
+        }
+      }
+
+      async function clearHistoryDb() {
+        try {
+          const db = await openHistoryDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch {
+          // Ignore if IndexedDB is unavailable
+        }
+      }
+
+      function renderHistory() {
+        const box = el("historyList");
+        const badge = el("historyBadge");
+        if (!historyItems.length) {
+          badge.classList.add("hidden");
+          box.classList.remove("history-grid");
+          box.innerHTML = `
+            <div class="empty-state">
+              <p>Belum ada audio tersimpan. Buat voice over pertama Anda di atas.</p>
+            </div>
+          `;
+          return;
+        }
+        badge.textContent = String(historyItems.length);
+        badge.classList.remove("hidden");
+        box.classList.add("history-grid");
+        box.innerHTML = historyItems.slice(0, MAX_HISTORY).map((item, idx) => `
+          <div class="history-item">
+            <div class="flex" style="justify-content: space-between; margin-block-end: 6px;">
+              <strong>${escapeHtml(item.title)}</strong>
+              <span class="muted tabular">${escapeHtml(item.time)}</span>
+            </div>
+            <div class="muted small mono" style="margin-block-end: 10px;">${escapeHtml(item.model)} | ${escapeHtml(item.kb)} KB | ${item.tokens} token</div>
+            <div class="flex">
+              <audio controls src="${item.url}" style="height: 34px; flex: 1;"></audio>
+              <a class="btn btn-sm" href="${item.url}" download="vo-${idx + 1}.wav">Download WAV</a>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      el("clearHistoryBtn").addEventListener("click", async () => {
+        historyItems.forEach(i => URL.revokeObjectURL(i.url));
+        historyItems = [];
+        await clearHistoryDb();
+        renderHistory();
+      });
+
+      // Theme selector (System default + Light/Dark override)
+      const themeSelect = el("themeSelect");
+      const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function updateSystemOptionLabel() {
+        const sysOpt = themeSelect.querySelector('option[value="system"]');
+        if (sysOpt) {
+          sysOpt.textContent = `Tema: System (${systemDarkQuery.matches ? "Dark" : "Light"})`;
+        }
+      }
+
+      function applyTheme(choice) {
+        const valid = choice === "light" || choice === "dark" ? choice : "system";
+        themeSelect.value = valid;
+        schemeMeta.content = valid === "system" ? "light dark" : valid;
+      }
+
+      try {
+        applyTheme(localStorage.getItem("color-scheme") || "system");
+      } catch {
+        applyTheme("system");
+      }
+      updateSystemOptionLabel();
+
+      themeSelect.addEventListener("change", () => {
+        const choice = themeSelect.value;
+        applyTheme(choice);
+        try {
+          if (choice === "system") localStorage.removeItem("color-scheme");
+          else localStorage.setItem("color-scheme", choice);
+        } catch {}
+      });
+
+      systemDarkQuery.addEventListener("change", updateSystemOptionLabel);
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") {
+          applyTheme(e.newValue || "system");
+        }
+      });
+
+      loadHistoryFromDb();
+    })();
+  </script>
+</body>
+</html>
