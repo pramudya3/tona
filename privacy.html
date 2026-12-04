@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Security - Tona</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E@media(prefers-color-scheme:dark)%7Bpath,line%7Bstroke:%2360a5fa%7D%7D%3C/style%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cline x1='12' x2='12' y1='19' y2='22'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAYElEQVR4nO2UUQoAIAhDvUwn6/gdov4lMsMm1Ab+bk+YilDUgUptfTap4TAIAhCAAP8BaONdgDAgAqzMrfCwTnjNwgvp2ejaRVjnBvkHVgFhz0gDwQIJkA6QXsJ0AOpJDW8PvRyejhu+AAAAAElFTkSuQmCC" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #f8f9fa;
+      --bg-dark: #0c0d10;
+      --surface-light: #ffffff;
+      --surface-dark: #14151a;
+      --surface-2-light: #f1f3f5;
+      --surface-2-dark: #1c1e26;
+      --border-light: #dee2e6;
+      --border-dark: #2a2d37;
+      --border-strong-light: #adb5bd;
+      --border-strong-dark: #3f4454;
+
+      --text-light: #111318;
+      --text-dark: #f4f5f7;
+      --muted-light: #5c6370;
+      --muted-dark: #9ca3af;
+
+      --accent-light: #1d4ed8;
+      --accent-dark: #3b82f6;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+
+      --radius: 10px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-2: var(--surface-2-dark);
+        --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-2: var(--surface-2-dark);
+      --border: var(--border-dark);
+      --border-strong: var(--border-strong-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light);
+      --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin-inline: auto;
+      padding: 24px 24px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-block-end: 16px;
+      margin-block-end: 20px;
+      border-block-end: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-block-start: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-block-end: 14px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    p:last-child { margin-block-end: 0; }
+
+    ul {
+      margin: 6px 0 0;
+      padding-inline-start: 18px;
+      font-size: 0.82rem;
+    }
+
+    li + li { margin-block-start: 6px; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.75rem; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--surface-2); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    footer {
+      margin-block-start: 24px;
+      padding-block-start: 14px;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-link {
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+    }
+    .footer-link:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>
+          <svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Privacy &amp; Security - Tona
+        </h1>
+        <div class="sub">Penjelasan teknis bagaimana data, API Key, dan riwayat audio diproses di aplikasi ini</div>
+      </div>
+      <a class="btn" href="index.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+        Kembali ke Studio
+      </a>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. Arsitektur 100% Client-Side (Tanpa Server Perantara)</h2>
+        <p>
+          Tona berjalan sepenuhnya di sisi browser Anda sebagai aplikasi statis (<code>index.html</code>). Tidak ada backend server milik pengembang yang menerima, menyimpan, atau mencatat API Key, naskah, maupun hasil audio Anda.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>2. Penyimpanan Lokal (API Key &amp; Riwayat Tidak Terpublish)</h2>
+        <p>
+          Seluruh data pengguna disimpan secara lokal di perangkat dan browser Anda masing-masing, sehingga tidak pernah dipublikasikan atau bisa diakses oleh pengunjung lain:
+        </p>
+        <ul>
+          <li><strong>API Key Google AI:</strong> Disimpan di <code>localStorage</code> dengan kunci <code>g_tts_api_key</code>. Tidak ada API Key yang tertanam (<em>hardcoded</em>) di dalam kode sumber aplikasi.</li>
+          <li><strong>Catatan Kuota &amp; Tema:</strong> Penghitung kuota harian/menit disimpan di <code>localStorage</code> (<code>g_tts_quota_*</code>) dan preferensi tema di <code>color-scheme</code>.</li>
+          <li><strong>Riwayat Audio WAV:</strong> File audio hasil generasi disimpan di database lokal browser <strong>IndexedDB</strong> (<code>google_tts_studio_db</code>) maksimal 30 item terbaru agar tetap tersedia saat halaman di-<em>refresh</em>.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Alur Koneksi Jaringan</h2>
+        <p>
+          Saat Anda menekan tombol <strong>Generate Voice Over</strong>, cek model, atau muat <em>Extended Voices</em>, browser mengirim permintaan HTTPS langsung ke endpoint resmi Google AI:
+        </p>
+        <ul>
+          <li><code>POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent</code> dengan header <code>x-goog-api-key</code> milik Anda.</li>
+          <li><code>GET https://generativelanguage.googleapis.com/v1beta/models</code> dan <code>GET https://generativelanguage.googleapis.com/v1beta/voices</code> (hanya saat Anda menekan tombol pengecekan di tab API &amp; Kuota).</li>
+        </ul>
+        <p class="muted small" style="margin-block-start: 8px;">
+          Pemrosesan teks menjadi audio tunduk pada ketentuan layanan dan kebijakan privasi Google AI Studio / Google Gemini API.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>4. Tanpa Pelacak &amp; Kontrol Penuh Pengguna</h2>
+        <ul>
+          <li>Aplikasi tidak menggunakan Google Analytics, pixel pelacak, atau cookie pihak ketiga.</li>
+          <li>Anda dapat menghapus API Key kapan saja lewat tombol hapus di menu <strong>API &amp; Kuota</strong>, menghapus riwayat audio lewat tombol <strong>Bersihkan Riwayat</strong>, atau membersihkan data situs di pengaturan browser.</li>
+          <li>Kode sumber aplikasi ini terbuka untuk diperiksa secara langsung di <a href="https://github.com/pramudya3/tona" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">GitHub (pramudya3/tona)</a>.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span class="muted small">API Key, naskah, dan riwayat tersimpan lokal di browser Anda.</span>
+      <div class="footer-links">
+        <a class="footer-link" href="index.html">Studio</a>
+        <a class="footer-link" href="https://github.com/pramudya3/tona" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="https://www.linkedin.com/in/nandarizky-pramudya" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Nanda Rizky Pramudya" title="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect width="4" height="12" x="2" y="9"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
