@@ -24,6 +24,12 @@
 2. Masuk ke tab **API & Kuota**, tempel Google AI API Key dari [Google AI Studio](https://aistudio.google.com/apikey).
 3. Kembali ke tab **Studio**, pilih model, bahasa, suara, tulis naskah, lalu klik **Generate Voice Over**.
 
+## Privasi & Keamanan
+
+- **API Key dan riwayat tidak terpublish dan tersimpan di lokal:** Seluruh API Key, catatan kuota, dan riwayat audio hanya disimpan di browser Anda (`localStorage` dan `IndexedDB`), tidak pernah dikirim atau disimpan di server pihak ketiga.
+- **Koneksi Langsung (Client-Side):** Permintaan *Text-to-Speech* dikirim langsung dari browser Anda ke endpoint resmi Google AI (`generativelanguage.googleapis.com`).
+- **Transparan:** Aplikasi berjalan dalam satu file statis (`index.html`) tanpa *tracker*, analitik, atau skrip pelacakan.
+
 ## Deploy ke Cloudflare Pages
 
 Karena proyek ini hanya berupa file statis (`index.html`), Anda dapat langsung men-deploy ke **Cloudflare Pages** tanpa *build step*:
